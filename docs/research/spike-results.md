@@ -1,6 +1,6 @@
 # M0 spike results
 
-Spike code: `~/Developer/bitsocial-app-spike` (throwaway, not committed; its README has the run
+Spike code: [`spike/`](../../spike/) (throwaway test code; its README has the run
 steps). Question: can pkc-js read and publish peer to peer on a phone with no RPC, no IPFS gateways
 and no pubsub providers? Background in [native-p2p-runtime.md](native-p2p-runtime.md).
 

@@ -1,0 +1,131 @@
+=== run 2026-11-26T22:04:43.181Z ios 27.2.1 release
+2026-11-26T22:04:43.183Z [spike] hermes +0.0s INFO platform ios 27.2.1, Hermes true, release build
+2026-11-26T22:04:43.184Z [spike] hermes +0.0s INFO missing natively: crypto.subtle, crypto.getRandomValues, indexedDB, WebTransport, WebAssembly, Buffer
+2026-11-26T22:04:43.184Z [spike] hermes +0.0s INFO missing after polyfills: WebTransport, WebAssembly
+2026-11-26T22:04:43.185Z [spike] hermes +0.0s INFO import pkc-js ...
+2026-11-26T22:04:43.239Z [spike] hermes +0.1s OK import pkc-js done in 0.1s
+2026-11-26T22:04:43.239Z [spike] hermes +0.1s INFO create PKC (libp2p-js, no RPC, no gateways, no pubsub providers) ...
+2026-11-26T22:04:43.531Z [spike] hermes +0.4s OK create PKC (libp2p-js, no RPC, no gateways, no pubsub providers) done in 0.3s
+2026-11-26T22:04:43.531Z [spike] hermes +0.4s INFO load test community ...
+2026-11-26T22:04:45.231Z [spike] hermes +2.1s OK load test community done in 1.7s
+2026-11-26T22:04:45.231Z [spike] hermes +2.1s OK community "base64 challenge test" updatedAt 1795730080
+2026-11-26T22:04:45.231Z [spike] hermes +2.1s INFO load second community (Open Movies) ...
+2026-11-26T22:04:45.797Z [spike] hermes +2.6s OK load second community (Open Movies) done in 0.6s
+2026-11-26T22:04:45.797Z [spike] hermes +2.6s OK "Open Movies" uiType=undefined pubsubTopic=yes
+2026-11-26T22:04:45.797Z [spike] hermes +2.6s INFO create signer ...
+2026-11-26T22:04:45.804Z [spike] hermes +2.6s OK create signer done in 0.0s
+2026-11-26T22:04:45.804Z [spike] hermes +2.6s INFO author address 12D3KooWDvuK39B7DBhYxcWmqvAfL4A3J28fBtxEkpLicahgsWCK
+2026-11-26T22:04:45.804Z [spike] hermes +2.6s INFO publish post ...
+2026-11-26T22:04:45.841Z [spike] hermes +2.7s INFO   publish post state: publishing-challenge-request
+2026-11-26T22:04:45.844Z [spike] hermes +2.7s INFO   publish post state: waiting-challenge
+2026-11-26T22:04:46.002Z [spike] hermes +2.8s INFO   publish post state: succeeded
+2026-11-26T22:04:46.003Z [spike] hermes +2.8s OK publish post done in 0.2s
+2026-11-26T22:04:46.003Z [spike] hermes +2.8s OK post cid QmcQp8WndbtXup64GaPPFRxpHLeC4oEfG3hH7oZLtwXmV2
+2026-11-26T22:04:46.003Z [spike] hermes +2.8s INFO publish reply ...
+2026-11-26T22:04:46.037Z [spike] hermes +2.9s INFO   publish reply state: publishing-challenge-request
+2026-11-26T22:04:46.039Z [spike] hermes +2.9s INFO   publish reply state: waiting-challenge
+2026-11-26T22:04:46.247Z [spike] hermes +3.1s INFO   publish reply state: succeeded
+2026-11-26T22:04:46.247Z [spike] hermes +3.1s OK publish reply done in 0.2s
+2026-11-26T22:04:46.248Z [spike] hermes +3.1s OK reply cid QmdvQFHmiucSvmQs1UM9LNyJD8m4QiFXpjxegzJkVa1soa
+2026-11-26T22:04:46.248Z [spike] hermes +3.1s INFO connections: 1 {"wss":1}
+2026-11-26T22:04:46.248Z [spike] hermes +3.1s INFO spike finished
+2026-11-26T22:04:46.470Z [spike] webview +3.3s INFO webview Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHT secureContext=true subtle=true idb=object
+2026-11-26T22:04:46.470Z [spike] webview +3.3s INFO import pkc-js ...
+2026-11-26T22:04:46.474Z [spike] webview +3.3s OK import pkc-js done in 0.0s
+2026-11-26T22:04:46.475Z [spike] webview +3.3s INFO create PKC (libp2p-js, no RPC, no gateways, no pubsub providers) ...
+2026-11-26T22:04:46.576Z [spike] webview +3.4s OK create PKC (libp2p-js, no RPC, no gateways, no pubsub providers) done in 0.1s
+2026-11-26T22:04:46.578Z [spike] webview +3.4s INFO load test community ...
+2026-11-26T22:04:47.455Z [spike] webview +4.3s OK load test community done in 0.9s
+2026-11-26T22:04:47.456Z [spike] webview +4.3s OK community "base64 challenge test" updatedAt 1795730686
+2026-11-26T22:04:47.456Z [spike] webview +4.3s INFO load second community (Open Movies) ...
+2026-11-26T22:04:47.678Z [spike] webview +4.5s OK load second community (Open Movies) done in 0.2s
+2026-11-26T22:04:47.681Z [spike] webview +4.5s OK "Open Movies" uiType=undefined pubsubTopic=yes
+2026-11-26T22:04:47.681Z [spike] webview +4.5s INFO create signer ...
+2026-11-26T22:04:47.685Z [spike] webview +4.5s OK create signer done in 0.0s
+2026-11-26T22:04:47.685Z [spike] webview +4.5s INFO author address 12D3KooWFCy6iSmWXBAudzMZ9xGvMF7Ue9A6DPG1rbAuV8pqsTJP
+2026-11-26T22:04:47.685Z [spike] webview +4.5s INFO publish post ...
+2026-11-26T22:04:47.701Z [spike] webview +4.5s INFO   publish post state: publishing-challenge-request
+2026-11-26T22:04:47.717Z [spike] webview +4.5s INFO   publish post state: waiting-challenge
+2026-11-26T22:04:47.827Z [spike] webview +4.7s INFO   publish post state: succeeded
+2026-11-26T22:04:47.830Z [spike] webview +4.7s OK publish post done in 0.1s
+2026-11-26T22:04:47.830Z [spike] webview +4.7s OK post cid QmY5aYA4N89ErsJvwXM9Hf9Zq6N9yvkwacKX6hNPusGFXA
+2026-11-26T22:04:47.830Z [spike] webview +4.7s INFO publish reply ...
+2026-11-26T22:04:47.834Z [spike] webview +4.7s INFO   publish reply state: publishing-challenge-request
+2026-11-26T22:04:47.837Z [spike] webview +4.7s INFO   publish reply state: waiting-challenge
+2026-11-26T22:04:47.945Z [spike] webview +4.8s INFO   publish reply state: succeeded
+2026-11-26T22:04:47.947Z [spike] webview +4.8s OK publish reply done in 0.1s
+2026-11-26T22:04:47.948Z [spike] webview +4.8s OK reply cid QmT1VZMNLHkQ5FPNCLquKVnoZ9rwqjELGdtfxyNcPL7GuZ
+2026-11-26T22:04:47.948Z [spike] webview +4.8s INFO connections: 1 {"wss":1}
+2026-11-26T22:04:47.948Z [spike] webview +4.8s INFO spike finished
+2026-11-26T22:05:44.515Z [spike] hermes +61.3s INFO app went to background
+2026-11-26T22:05:46.443Z [spike] hermes +63.3s INFO back from background after 2s: connections 1
+2026-11-26T22:05:46.443Z [spike] hermes +63.3s INFO connections after 0.0s: 1
+2026-11-26T22:05:46.737Z [spike] hermes +63.6s OK reply after background: success=true in 0.3s cid QmYnixNAEYxemHrAn9UTYGaoeaEN1r1sgkRNHKd9KFYAdq
+2026-11-26T22:06:13.111Z [spike] hermes +89.9s INFO app went to background
+2026-11-26T22:07:20.337Z [spike] hermes +157.2s INFO back from background after 67s: connections 0
+2026-11-26T22:07:50.756Z [spike] hermes +187.6s INFO connections after 30.4s: 0
+2026-11-26T22:07:52.343Z [spike] hermes +189.2s OK reply after background: success=true in 1.6s cid QmXmkKgUGoHERhzqBei62DrCyv3k5xXsUGMeXNfJBWnJEU
+2026-11-26T22:08:01.447Z [spike] hermes +198.3s INFO app went to background
+2026-11-26T22:08:03.067Z [spike] hermes +199.9s INFO back from background after 2s: connections 1
+2026-11-26T22:08:03.067Z [spike] hermes +199.9s INFO connections after 0.0s: 1
+2026-11-26T22:08:03.341Z [spike] hermes +200.2s OK reply after background: success=true in 0.3s cid QmXD69tFiQrKpYTG22vCRLtsH5ULvBV6W1gZQXtmh4HnZQ
+2026-11-26T22:08:12.500Z [spike] hermes +209.3s INFO app went to background
+=== run 2026-11-26T22:08:24.923Z ios 27.2.1 release
+2026-11-26T22:08:24.924Z [spike] hermes +0.0s INFO platform ios 27.2.1, Hermes true, release build
+2026-11-26T22:08:24.924Z [spike] hermes +0.0s INFO missing natively: crypto.subtle, crypto.getRandomValues, indexedDB, WebTransport, WebAssembly, Buffer
+2026-11-26T22:08:24.924Z [spike] hermes +0.0s INFO missing after polyfills: WebTransport, WebAssembly
+2026-11-26T22:08:24.924Z [spike] hermes +0.0s INFO import pkc-js ...
+2026-11-26T22:08:24.950Z [spike] hermes +0.0s OK import pkc-js done in 0.0s
+2026-11-26T22:08:24.950Z [spike] hermes +0.0s INFO create PKC (libp2p-js, no RPC, no gateways, no pubsub providers) ...
+2026-11-26T22:08:25.123Z [spike] hermes +0.2s OK create PKC (libp2p-js, no RPC, no gateways, no pubsub providers) done in 0.2s
+2026-11-26T22:08:25.123Z [spike] hermes +0.2s INFO load test community ...
+2026-11-26T22:08:27.428Z [spike] hermes +2.5s OK load test community done in 2.3s
+2026-11-26T22:08:27.428Z [spike] hermes +2.5s OK community "base64 challenge test" updatedAt 1795730906
+2026-11-26T22:08:27.428Z [spike] hermes +2.5s INFO load second community (Open Movies) ...
+2026-11-26T22:08:28.133Z [spike] hermes +3.2s OK load second community (Open Movies) done in 0.7s
+2026-11-26T22:08:28.133Z [spike] hermes +3.2s OK "Open Movies" uiType=undefined pubsubTopic=yes
+2026-11-26T22:08:28.133Z [spike] hermes +3.2s INFO create signer ...
+2026-11-26T22:08:28.139Z [spike] hermes +3.2s OK create signer done in 0.0s
+2026-11-26T22:08:28.139Z [spike] hermes +3.2s INFO author address 12D3KooWNJUd2SL4rRZyGikoAjUqP3p1E3JPKsPAEs6Sr8Tz51xE
+2026-11-26T22:08:28.139Z [spike] hermes +3.2s INFO publish post ...
+2026-11-26T22:08:28.177Z [spike] hermes +3.3s INFO   publish post state: publishing-challenge-request
+2026-11-26T22:08:28.180Z [spike] hermes +3.3s INFO   publish post state: waiting-challenge
+2026-11-26T22:08:28.397Z [spike] hermes +3.5s INFO   publish post state: succeeded
+2026-11-26T22:08:28.397Z [spike] hermes +3.5s OK publish post done in 0.3s
+2026-11-26T22:08:28.397Z [spike] hermes +3.5s OK post cid QmeWNwjC6EUMmjKmYbZASeuztnGa2uv1KXzKBLDVPztjF8
+2026-11-26T22:08:28.397Z [spike] hermes +3.5s INFO publish reply ...
+2026-11-26T22:08:28.431Z [spike] hermes +3.5s INFO   publish reply state: publishing-challenge-request
+2026-11-26T22:08:28.434Z [spike] hermes +3.5s INFO   publish reply state: waiting-challenge
+2026-11-26T22:08:28.660Z [spike] hermes +3.7s INFO   publish reply state: succeeded
+2026-11-26T22:08:28.661Z [spike] hermes +3.7s OK publish reply done in 0.3s
+2026-11-26T22:08:28.661Z [spike] hermes +3.7s OK reply cid QmfCvhgaznuasGgTE7B6stW7GWCTbpcHUMkANFzL1zFDoz
+2026-11-26T22:08:28.661Z [spike] hermes +3.7s INFO connections: 1 {"wss":1}
+2026-11-26T22:08:28.661Z [spike] hermes +3.7s INFO spike finished
+2026-11-26T22:08:28.837Z [spike] webview +3.9s INFO webview Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHT secureContext=true subtle=true idb=object
+2026-11-26T22:08:28.837Z [spike] webview +3.9s INFO import pkc-js ...
+2026-11-26T22:08:28.840Z [spike] webview +3.9s OK import pkc-js done in 0.0s
+2026-11-26T22:08:28.840Z [spike] webview +3.9s INFO create PKC (libp2p-js, no RPC, no gateways, no pubsub providers) ...
+2026-11-26T22:08:28.919Z [spike] webview +4.0s OK create PKC (libp2p-js, no RPC, no gateways, no pubsub providers) done in 0.1s
+2026-11-26T22:08:28.920Z [spike] webview +4.0s INFO load test community ...
+2026-11-26T22:08:30.292Z [spike] webview +5.4s OK load test community done in 1.4s
+2026-11-26T22:08:30.292Z [spike] webview +5.4s OK community "base64 challenge test" updatedAt 1795730906
+2026-11-26T22:08:30.292Z [spike] webview +5.4s INFO load second community (Open Movies) ...
+2026-11-26T22:08:30.481Z [spike] webview +5.6s OK load second community (Open Movies) done in 0.2s
+2026-11-26T22:08:30.483Z [spike] webview +5.6s OK "Open Movies" uiType=undefined pubsubTopic=yes
+2026-11-26T22:08:30.483Z [spike] webview +5.6s INFO create signer ...
+2026-11-26T22:08:30.485Z [spike] webview +5.6s OK create signer done in 0.0s
+2026-11-26T22:08:30.485Z [spike] webview +5.6s INFO author address 12D3KooWMFPaymqUqKDaJKfKYNksX1AAdTWYKiUMkq47Ec9A9bdV
+2026-11-26T22:08:30.486Z [spike] webview +5.6s INFO publish post ...
+2026-11-26T22:08:30.497Z [spike] webview +5.6s INFO   publish post state: publishing-challenge-request
+2026-11-26T22:08:30.511Z [spike] webview +5.6s INFO   publish post state: waiting-challenge
+2026-11-26T22:08:30.680Z [spike] webview +5.8s INFO   publish post state: succeeded
+2026-11-26T22:08:30.684Z [spike] webview +5.8s OK publish post done in 0.2s
+2026-11-26T22:08:30.684Z [spike] webview +5.8s OK post cid QmPXKpLFVdcuAWwkfadXsrWfhugSL66EBFMEG8bkkbL7Wj
+2026-11-26T22:08:30.684Z [spike] webview +5.8s INFO publish reply ...
+2026-11-26T22:08:30.689Z [spike] webview +5.8s INFO   publish reply state: publishing-challenge-request
+2026-11-26T22:08:30.692Z [spike] webview +5.8s INFO   publish reply state: waiting-challenge
+2026-11-26T22:08:30.861Z [spike] webview +5.9s INFO   publish reply state: succeeded
+2026-11-26T22:08:30.866Z [spike] webview +5.9s OK publish reply done in 0.2s
+2026-11-26T22:08:30.866Z [spike] webview +5.9s OK reply cid QmPYabY1d9UnVT1KMKatpTYPihPMfbo32brNLqjj1D9YEg
+2026-11-26T22:08:30.867Z [spike] webview +5.9s INFO connections: 1 {"wss":1}
+2026-11-26T22:08:30.867Z [spike] webview +5.9s INFO spike finished

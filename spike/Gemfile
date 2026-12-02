@@ -1,0 +1,4 @@
+source 'https://rubygems.org'
+
+# CocoaPods for the iOS build, installed into vendor/bundle so nothing is installed system-wide.
+gem 'cocoapods', '1.17.0'
