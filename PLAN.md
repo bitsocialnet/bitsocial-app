@@ -40,13 +40,15 @@ Rules that shape every later choice:
 | Repo name | `bitsocialnet/bitsocial-app`, private. Decided 2026-11-26. |
 | Domain | App moves to `bitsocial.net` and the about site to `about.bitsocial.net` at public beta, not before (section 9). Decided 2026-11-26. |
 | License | GPL-3.0-or-later, like 5chan and Seedit. Decided 2026-11-26. |
+| Stack | One Expo (React Native) + react-native-web app for web, iOS and Android, TypeScript `strict`. No web/native split. Decided 2026-12-06. |
+| Shared native code | Polyfills, the class-field Babel fix, the storage adapter, foreground redial, the moderation layer and the media viewer live in `bitsocial-native`, a public npm package shared with Seedit native and 5chan native. Seedit native is built first and proves it. Plan: [`../bitsocial-native/PLAN.md`](../bitsocial-native/PLAN.md). Decided 2026-12-06. |
+| Profiles | BSIP-14 author communities hosted on Forge RPC, with sign-up, ship on Seedit first, then here. The BSIP-14 helpers go into `bitsocial-react-hooks`, shared by Seedit web, Seedit native and this app. Decided 2026-12-06. |
 | Translations | Fully translated from the first release in Seedit's 35 languages, with i18next and react-i18next and Seedit's `update-translations.js` workflow. Decided 2026-11-26. |
 
 ### Recommended (waiting on Tom)
 
 | Topic | Recommendation | Why |
 | --- | --- | --- |
-| Stack | **Expo (React Native) + react-native-web, TypeScript `strict`**, gated by the M0 spike. | See section 4. |
 | App Store license exception | Add a GPLv3 section 7 additional permission for app-store distribution in the first commit. | The FSF considers App Store terms incompatible with the GPL. The copyright holder can ship its own code anyway, but code from outside contributors would need the exception, and it is easiest to have it before the first outside contribution. |
 
 Translation constraints for native: translations ship in the app bundle instead of being fetched
@@ -235,11 +237,11 @@ src/platform/        storage, crypto, network status, file picking: .web.ts and 
 
 | Dependency | Needed for | Owner | State |
 | --- | --- | --- | --- |
-| pkc-js runtime for React Native (polyfills, storage adapter, TCP profile) | Native P2P | pkc-js, Rinse12 decides | Not started; M0 finds the scope |
+| Native runtime (polyfills, class-field fix, storage adapter, foreground redial; TCP profile later) | Native P2P | `bitsocial-native`, built with Seedit native first; pkc-js changes as PRs, Rinse12 decides | Spike shims exist; planned in `../bitsocial-native/PLAN.md` |
 | Forge RPC serving real reads and publishes | RPC mode as an optional accelerator | Forge | Mock today |
 | Forge RPC profile hosting: BSIP-14 config (feed-only or reply-able plus votes), anchor signed by the client, created on first need | Onboarding | Forge | Design notes; delegated communities over RPC already work |
 | hooks: storage driver injection, React Native entry | Native | hooks | Not started |
-| hooks: BSIP-14 helpers (profile lookup with verdict cache, attribution, mirror on publish, backfill, karma) | Profiles | hooks | Not started |
+| hooks: BSIP-14 helpers (profile lookup with verdict cache, attribution, mirror on publish, backfill, karma) | Profiles | hooks, shared with Seedit web and Seedit native | Not started; ships on Seedit web first |
 | `.bso` registry on mainnet | Handles | Rinse12 | Sepolia |
 | Pubsub voting on mainnet, a pass for this app | Directory ranking | Tom, Rinse12 | Testnet |
 | Index provider with mentions, quotes, reposts, likes by target | Notifications, search | Forge | Indexer exists; these queries do not |
