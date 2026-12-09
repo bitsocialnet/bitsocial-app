@@ -43,6 +43,7 @@ Rules that shape every later choice:
 | Stack | One Expo (React Native) + react-native-web app for web, iOS and Android, TypeScript `strict`. No web/native split. Decided 2026-12-06. |
 | Shared native code | Polyfills, the class-field Babel fix, the storage adapter, foreground redial, the moderation layer and the media viewer live in `bitsocial-native`, a public npm package shared with Seedit native and 5chan native. Seedit native is built first and proves it. Plan: [`../bitsocial-native/PLAN.md`](../bitsocial-native/PLAN.md). Decided 2026-12-06. |
 | Profiles | BSIP-14 author communities hosted on Forge RPC, with sign-up, ship on Seedit first, then here. The BSIP-14 helpers go into `bitsocial-react-hooks`, shared by Seedit web, Seedit native and this app. Decided 2026-12-06. |
+| For You | A deterministic For You feed from a feed provider ships before public beta (M7), not after. The provider and its interface are proven on Seedit first, as `best` on `/s/all` (`bitsocial-algorithms/integrations/seedit.md`), so this app is its second client. Off and chronological Following stay available. Decided 2026-12-09. |
 | Translations | Fully translated from the first release in Seedit's 35 languages, with i18next and react-i18next and Seedit's `update-translations.js` workflow. Decided 2026-11-26. |
 
 ### Recommended (waiting on Tom)
@@ -194,7 +195,7 @@ the self-hosting path and comes after public beta.
 | Like | Vote (BSIP-6) on the post where it lives; the profile must add `vote: true` to its exclusions | Possible. Counts are tallied by the author's own node: open question 2. |
 | Follow | v0: a local list of profile addresses (like Seedit subscriptions). Public follows wait for the profile/follow BSIP (`bitsocial-graph`, steps v3–v4). | Local list works today. No follower counts without a graph provider. |
 | Following feed | `useFeed` over the followed profiles' addresses, newest first, re-sorted by `crosspost.comment.timestamp` for mirrored entries | Exists. Cost with hundreds of profiles is unmeasured for this use. |
-| For You | Feed provider returning a skeleton of references (`bitsocial-algorithms`) | Not built. Not in the first release. |
+| For You | Feed provider returning a skeleton of references (`bitsocial-algorithms`) | Not built. Deterministic provider, proven on Seedit `best` first; in this app from M4 and required for public beta. A learned ranker is not planned for 2027. |
 | Communities tab | Ordinary communities; a `bitsocial` directory namespace (BSIP-19) ranked by pubsub voting (BSIP-18) | Pattern runs on 5chan (testnet voting). Namespace and list files to create. |
 | Notifications | Replies to own posts: read from the user's own profile, no service. Mentions, likes, reposts, quotes elsewhere: an index provider. | First part exists in hooks. Second part needs a provider (`bitsocial-indexer` is the candidate). |
 | Search | Indexer search API, providers ranked like `5chan-search-providers.json` | Exists for 5chan. |
@@ -246,7 +247,7 @@ src/platform/        storage, crypto, network status, file picking: .web.ts and 
 | Pubsub voting on mainnet, a pass for this app | Directory ranking | Tom, Rinse12 | Testnet |
 | Index provider with mentions, quotes, reposts, likes by target | Notifications, search | Forge | Indexer exists; these queries do not |
 | Profile/follow BSIP | Public follows, follower counts | BSIPs | Not drafted |
-| Feed provider | For You | Forge | Not built |
+| Feed provider (deterministic, skeleton endpoint separate from the node RPC) | For You; the home feed of a user who follows nobody | Forge, `bitsocial-algorithms`; Seedit `best` on `/s/all` is its first client | Not built |
 
 The pkc-js runtime, profile hosting and the hooks storage driver gate the first usable native
 build. The rest degrade a feature without blocking.
@@ -306,6 +307,13 @@ Exit: two people on different devices can hold a conversation end to end.
 - Follow and unfollow, suggested profiles from a curated list (BSIP-15), search through an indexer.
 - Notifications: replies from the user's own profile; other kinds if the index provider is ready.
 - Block and mute, local.
+- For You tab through the feed service interface, against the provider already serving Seedit
+  `best`: skeleton in, hydrate and verify through the app's own node path, provider and algorithm
+  named in the UI, local blocks and mutes applied after ranking. It is the default home tab for a
+  user who follows nobody. Selector settings: provider, custom endpoint, off.
+- The "none" setting still gives a working app (section 11, CI job).
+
+If the provider is not serving Seedit by M4, the For You tab moves to M6. It does not move past M7.
 
 ### M5. Communities (April to May 2027)
 
@@ -320,10 +328,13 @@ Exit: two people on different devices can hold a conversation end to end.
 ### M7. Public beta
 
 - Domain swap (section 9), store submissions, repository visibility decision, desktop build.
+- Requires the For You tab from M4: public beta does not open with an empty home feed for new
+  users.
 
 ### Later
 
-For You through a feed provider, public follows after the BSIP, push notifications, DMs, tipping.
+Personalized For You (client-held action sequence, on-device ranking over provider candidates), a
+second feed provider and a provider directory, public follows after the BSIP, push notifications, DMs, tipping.
 
 ## 9. Domain move
 
@@ -372,7 +383,7 @@ Until then: Portless locally, then a private preview host.
 | A libp2p peer drains battery or mobile data | Measured in M0. RPC as an opt-in accelerator; a feed provider can cut the number of profiles fetched. |
 | Following hundreds of profiles is slow or heavy | Measure in M2; a feed provider can return a skeleton so the client fetches only what it shows. |
 | A profile with an offline node and no seeders is unreachable | Forge RPC hosting by default; followers' nodes and seeders cache current state. |
-| An empty network at launch | Communities from 5chan and Seedit are readable on day one; seed profiles before alpha. |
+| An empty network at launch | Communities from 5chan and Seedit are readable on day one; seed profiles before alpha; For You gives a new user a non-empty home feed before they follow anyone. |
 | Three Forge services become de facto mandatory | Rule 1 in section 1 is tested: a CI job runs the app with every service set to "none". |
 | Scope creep toward social-app's feature list | Section 5 is the scope. Anything not in it needs a line added there first. |
 
