@@ -32,12 +32,12 @@ Rules that shape every later choice:
 | Topic | Decision |
 | --- | --- |
 | Name | The app is called Bitsocial. |
-| Visibility | Private repository until Tom decides to publish. Nothing is committed or pushed to a remote until the local scaffold has been tried. |
+| Visibility | Public repository since 2026-12-10 (private before that). |
 | Reference | `bluesky-social/social-app` is the reference for information architecture, screens and interaction details. |
 | Native runtime | The native app must read and publish peer to peer with no RPC configured. RPC is an optional accelerator; Forge's fixed role is hosting the profile node. Decided 2026-11-26, see section 4. |
 
 | Fork or rebuild | Rebuild, do not fork (section 3). Decided 2026-11-26. |
-| Repo name | `bitsocialnet/bitsocial-app`, private. Decided 2026-11-26. |
+| Repo name | `bitsocialnet/bitsocial-app`. Decided 2026-11-26. |
 | Domain | App moves to `bitsocial.net` and the about site to `about.bitsocial.net` at public beta, not before (section 9). Decided 2026-11-26. |
 | License | GPL-3.0-or-later, like 5chan and Seedit. Decided 2026-11-26. |
 | Stack | One Expo (React Native) + react-native-web app for web, iOS and Android, TypeScript `strict`. No web/native split. Decided 2026-12-06. |
