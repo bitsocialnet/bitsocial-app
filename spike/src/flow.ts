@@ -8,8 +8,6 @@ export const TEST_PROFILE = '12D3KooWGrpURz4BR1EWChGnwmAavSLkW2ie6YWoj2dZE3XLU7b
 export const HTTP_ROUTERS = [
   'https://peers.pleb.bot',
   'https://routing.lol',
-  'https://peers.forumindex.com',
-  'https://peers.plebpubsub.xyz',
   'https://routerofbitsocial.xyz',
   'https://bsotracker.online',
 ];
