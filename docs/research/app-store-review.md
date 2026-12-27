@@ -33,7 +33,7 @@ Other guidelines that touch this app:
 | 3.1.1 In-App Purchase | Unlocking features or content must use in-app purchase; crypto wallets and other own mechanisms are named as not allowed for that. Tips tied to content count. |
 | 3.1.5 Cryptocurrencies | Wallet features need a developer account enrolled as an organization. |
 | 2.5.6 | Web content must use WebKit. A hidden WebView engine is WebKit, so it complies. |
-| 4.7 | HTML5 and JavaScript mini apps are allowed with conditions; not expected to apply. |
+| 4.7 | Outside the initial scope. Revisit the [Mini Apps release checks](mini-apps.md#release-checks) before offering third-party software on iOS. |
 
 Source: <https://developer.apple.com/app-store/review/guidelines/>
 

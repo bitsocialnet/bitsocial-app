@@ -208,6 +208,10 @@ the self-hosting path and comes after public beta.
 | DMs | `bitsocial-chat` | Out of scope for the first release. |
 | Tips | `tipping/v1` | Out of scope until the bitbones experiment has run. |
 
+**Deferred experiment.** [Bitsocial Mini Apps](docs/research/mini-apps.md) would let a reader open
+a small interactive post and return to the conversation. Try it on Seedit web first. This proposal
+adds no requirement to M0–M7.
+
 Rules the client must implement from BSIP-14 and BSIP-12, because getting them wrong forges
 authorship: attribute an entry to the owner only when the entry's signer equals the profile's
 identity key; identify a profile's owner by key or a verified name, never by its title or avatar;
