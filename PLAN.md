@@ -16,9 +16,9 @@ Rules that shape every later choice:
 
 1. **A node is the only hard dependency.** Feed ranking, search, notifications for off-profile
    events, media upload and push are services behind an interface, each with a "none" setting.
-   The app must stay usable with only a node (chronological Following feed, profiles, threads,
-   communities by address).
-2. **No service can read the user's keys.** The owner key signs posts and the profile's anchor
+   So are accounts, where "none" keeps the key on the device. The app must stay usable with only a
+   node (chronological Following feed, profiles, threads, communities by address).
+2. **No service receives a readable key.** The owner key signs posts and the profile's anchor
    record (BSIP-14), on the device. With a Bitsocial account (BSIP-26) the account service stores a
    copy encrypted with the user's password. It never receives the password and cannot reset it, but
    whoever holds the copy can try to guess a weak one. A user who continues without email keeps the
@@ -121,8 +121,8 @@ accelerator the user can turn on. Reasons:
   blocked in a country or ordered offline. Few users change a default node, so for most phones the
   app's availability would be Forge's availability.
 - The default node would see what every user reads and the signer of everything they publish.
-- Custody does not depend on the node: no service can read the key (rule 2), and a profile moves
-  between nodes without changing address.
+- Custody does not depend on the node: no service receives a readable key (rule 2), and a
+  profile moves between nodes without changing address.
 
 What still needs an always-on node in any design: the user's own profile. A phone cannot host a
 community (iOS suspends sockets in the background), so the profile node is Forge RPC by default or
@@ -230,7 +230,7 @@ src/navigation/      routes and navigators, one route table for web and native
 src/ui/              design tokens, primitives, layout shells (three-column web, tabs native)
 src/features/        feed, thread, profile, composer, communities, notifications, search, settings
 src/protocol/        the only code that imports bitsocial-react-hooks or pkc-js
-src/services/        feed, index, media, push, names: an interface plus a "none" implementation each
+src/services/        accounts, feed, index, media, push, names: an interface plus a "none" implementation each
 src/platform/        storage, crypto, network status, file picking: .web.ts and .native.ts pairs
 ```
 
@@ -397,7 +397,7 @@ Until then: Portless locally, then a private preview host.
 | Following hundreds of profiles is slow or heavy | Measure in M2; a feed provider can return a skeleton so the client fetches only what it shows. |
 | A profile with an offline node and no seeders is unreachable | Forge RPC hosting by default; followers' nodes and seeders cache current state. |
 | An empty network at launch | Communities from 5chan and Seedit are readable on day one; seed profiles before alpha; For You gives a new user a non-empty home feed before they follow anyone. |
-| Three Forge services become de facto mandatory | Rule 1 in section 1 is tested: a CI job runs the app with every service set to "none", the account service included. |
+| Forge's services become de facto mandatory | Rule 1 in section 1 is tested: a CI job runs the app with every service set to "none", accounts included. |
 | Scope creep toward social-app's feature list | Section 5 is the scope. Anything not in it needs a line added there first. |
 
 ## 12. Next actions
