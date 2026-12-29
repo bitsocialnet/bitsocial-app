@@ -16,10 +16,13 @@ Rules that shape every later choice:
 
 1. **A node is the only hard dependency.** Feed ranking, search, notifications for off-profile
    events, media upload and push are services behind an interface, each with a "none" setting.
-   The app must stay usable with only a node (chronological Following feed, profiles, threads,
-   communities by address).
-2. **Keys never leave the device.** The owner key signs posts and the profile's anchor record
-   (BSIP-14). No service, Forge included, receives it.
+   So are accounts, where "none" keeps the key on the device. The app must stay usable with only a
+   node (chronological Following feed, profiles, threads, communities by address).
+2. **No service receives a readable key.** The owner key signs posts and the profile's anchor
+   record (BSIP-14), on the device. With a Bitsocial account (BSIP-26) the account service stores a
+   copy encrypted with the user's password. It never receives the password and cannot reset it, but
+   whoever holds the copy can try to guess a weak one. For a user who continues without email, no
+   service holds a copy: the key is on the device and in any export the user makes.
 3. **Nothing unverified is shown as verified.** Attribution comes from signatures, names from
    BSIP-10 resolution, counts from whoever computed them, labelled as such.
 4. **No new protocol where configuration is enough.** A profile is a configured community; a
@@ -44,6 +47,7 @@ Rules that shape every later choice:
 | Shared native code | Polyfills, the class-field Babel fix, the storage adapter, foreground redial, the moderation layer and the media viewer live in `bitsocial-native`, a public npm package shared with Seedit native and 5chan native. Seedit native is built first and proves it. Plan: [`../bitsocial-native/PLAN.md`](../bitsocial-native/PLAN.md). Decided 2026-12-06. |
 | Profiles | BSIP-14 author communities hosted on Forge RPC, with sign-up, ship on Seedit first, then here. The BSIP-14 helpers go into `bitsocial-react-hooks`, shared by Seedit web, Seedit native and this app. Decided 2026-12-06. |
 | For You | A deterministic For You feed from a feed provider ships before public beta (M7), not after. The provider and its interface are proven on Seedit first, as `best` on `/s/all` (`bitsocial-algorithms/integrations/seedit.md`), so this app is its second client. Off and chronological Following stay available. Decided 2026-12-09. |
+| Sign-in | A Bitsocial account (BSIP-26) with email and password, through Forge RPC, is the default, as in every Bitsocial client except 5chan: one account opens in all of them. **Continue without email** asks for a display name only and keeps the account on the device. The flow comes from [`@bitsocial/account-client`](https://github.com/bitsocialnet/account-client), like Seedit's. Decided 2026-12-29. |
 | Translations | Fully translated from the first release in Seedit's 35 languages, with i18next and react-i18next and Seedit's `update-translations.js` workflow. Decided 2026-11-26. |
 
 ### Recommended (waiting on Tom)
@@ -117,8 +121,8 @@ accelerator the user can turn on. Reasons:
   blocked in a country or ordered offline. Few users change a default node, so for most phones the
   app's availability would be Forge's availability.
 - The default node would see what every user reads and the signer of everything they publish.
-- Custody is not the issue either way: keys stay on the device and a profile moves between nodes
-  without changing address.
+- Custody does not depend on the node: no service receives a readable key (rule 2), and a
+  profile moves between nodes without changing address.
 
 What still needs an always-on node in any design: the user's own profile. A phone cannot host a
 community (iOS suspends sockets in the background), so the profile node is Forge RPC by default or
@@ -185,7 +189,7 @@ the self-hosting path and comes after public beta.
 
 | Twitter/X | Bitsocial | State on 2026-11-26 |
 | --- | --- | --- |
-| Account | Ed25519 author key on the device; hooks accounts, export and import | Works on web. Needs native storage and a backup flow. |
+| Account | Ed25519 author key, opened by a Bitsocial account (BSIP-26) or kept on the device only; hooks accounts, export and import | Sign-in works on web in Seedit, Bitsocial Forum and others, waiting for Forge RPC to open. Native needs storage, a backup flow and native Argon2 (section 7). |
 | Handle | `.bso` name (BSIP-13, BSIP-10); key address until the user has one | Registry on Sepolia, not on mainnet. |
 | Profile page | BSIP-14 author community at the author's key: `title`, `description`, `suggested.avatarUrl`, `suggested.bannerUrl`, `suggested.uiType: "author"` | In pkc-js since 0.0.119. Forge RPC hosting is design notes only. No hooks helpers. |
 | Post | A post the owner publishes to their own profile | Works in pkc-js. |
@@ -226,7 +230,7 @@ src/navigation/      routes and navigators, one route table for web and native
 src/ui/              design tokens, primitives, layout shells (three-column web, tabs native)
 src/features/        feed, thread, profile, composer, communities, notifications, search, settings
 src/protocol/        the only code that imports bitsocial-react-hooks or pkc-js
-src/services/        feed, index, media, push, names: an interface plus a "none" implementation each
+src/services/        accounts, feed, index, media, push, names: an interface plus a "none" implementation each
 src/platform/        storage, crypto, network status, file picking: .web.ts and .native.ts pairs
 ```
 
@@ -244,6 +248,8 @@ src/platform/        storage, crypto, network status, file picking: .web.ts and 
 | --- | --- | --- | --- |
 | Native runtime (polyfills, class-field fix, storage adapter, foreground redial; TCP profile later) | Native P2P | `bitsocial-native`, built with Seedit native first; pkc-js changes as PRs, Rinse12 decides | Spike shims exist; planned in `../bitsocial-native/PLAN.md` |
 | Forge RPC serving real reads and publishes | RPC mode as an optional accelerator | Forge | Mock today |
+| Forge RPC accounts (BSIP-26) open to the public, with this app's hostname on the sign-up's bot check | Onboarding | Forge | Behind a beta password |
+| `@bitsocial/account-client` on native: it runs Argon2id as WebAssembly, in a web worker. `react-native-quick-crypto` 1.1.10, already in the spike, has a native Argon2; the package would need a way to be given it. _Unverified:_ that both give the same key | Sign-in on iOS and Android | `account-client`, tested here | Not started |
 | Forge RPC profile hosting: BSIP-14 config (feed-only or reply-able plus votes), anchor signed by the client, created on first need | Onboarding | Forge | Design notes; delegated communities over RPC already work |
 | hooks: storage driver injection, React Native entry | Native | hooks | Not started |
 | hooks: BSIP-14 helpers (profile lookup with verdict cache, attribution, mirror on publish, backfill, karma) | Profiles | hooks, shared with Seedit web and Seedit native | Not started; ships on Seedit web first |
@@ -299,7 +305,8 @@ Exit: a signed-out visitor can read real profiles, threads and communities on al
 
 ### M3. Identity and publishing (March 2027)
 
-- Onboarding: create key, backup, optional `.bso` name, profile creation on Forge RPC.
+- Onboarding: sign up or log in with a Bitsocial account, or continue without email; key backup;
+  optional `.bso` name; profile creation on Forge RPC.
 - Compose, reply, repost, quote, like, edit, delete, image upload.
 - Challenge UI, pending and failed states, retry.
 - Settings: node, services, account export and import.
@@ -376,8 +383,10 @@ Until then: Portless locally, then a private preview host.
    such communities over the device's own P2P path, even when RPC is enabled for reads.
 6. **Who runs the index and notification provider, and with what retention.** Needed before M4.
 7. **iOS App Store.** See section 13. Web and Android first; do not put iOS on the critical path.
-8. **Key loss.** The owner key has no rotation (BSIP-14). Recommendation: backup is a required
-   onboarding step, with an encrypted export the user stores themself.
+8. **Key loss.** The owner key has no rotation (BSIP-14). A Bitsocial account brings the key back
+   with the email and password, but Forge cannot recover a forgotten password. Recommendation:
+   offer the key backup to everyone at onboarding, and require it from users who continue without
+   email, with an encrypted export they store themself.
 
 ## 11. Risks
 
@@ -388,7 +397,7 @@ Until then: Portless locally, then a private preview host.
 | Following hundreds of profiles is slow or heavy | Measure in M2; a feed provider can return a skeleton so the client fetches only what it shows. |
 | A profile with an offline node and no seeders is unreachable | Forge RPC hosting by default; followers' nodes and seeders cache current state. |
 | An empty network at launch | Communities from 5chan and Seedit are readable on day one; seed profiles before alpha; For You gives a new user a non-empty home feed before they follow anyone. |
-| Three Forge services become de facto mandatory | Rule 1 in section 1 is tested: a CI job runs the app with every service set to "none". |
+| Forge's services become de facto mandatory | Rule 1 in section 1 is tested: a CI job runs the app with every service set to "none", accounts included. |
 | Scope creep toward social-app's feature list | Section 5 is the scope. Anything not in it needs a line added there first. |
 
 ## 12. Next actions
