@@ -21,8 +21,8 @@ Rules that shape every later choice:
 2. **No service receives a readable key.** The owner key signs posts and the profile's anchor
    record (BSIP-14), on the device. With a Bitsocial account (BSIP-26) the account service stores a
    copy encrypted with the user's password. It never receives the password and cannot reset it, but
-   whoever holds the copy can try to guess a weak one. A user who continues without email keeps the
-   only copy.
+   whoever holds the copy can try to guess a weak one. For a user who continues without email, no
+   service holds a copy: the key is on the device and in any export the user makes.
 3. **Nothing unverified is shown as verified.** Attribution comes from signatures, names from
    BSIP-10 resolution, counts from whoever computed them, labelled as such.
 4. **No new protocol where configuration is enough.** A profile is a configured community; a
