@@ -121,8 +121,8 @@ accelerator the user can turn on. Reasons:
   blocked in a country or ordered offline. Few users change a default node, so for most phones the
   app's availability would be Forge's availability.
 - The default node would see what every user reads and the signer of everything they publish.
-- Custody is not the issue either way: keys stay on the device and a profile moves between nodes
-  without changing address.
+- Custody does not depend on the node: no service can read the key (rule 2), and a profile moves
+  between nodes without changing address.
 
 What still needs an always-on node in any design: the user's own profile. A phone cannot host a
 community (iOS suspends sockets in the background), so the profile node is Forge RPC by default or
