@@ -7,7 +7,7 @@
 </h1>
 
 <p align="center">
-  <strong>A peer-to-peer alternative to Twitter/X.</strong><br>
+  <strong>A decentralized Twitter/X alternative</strong><br>
   In development for web, iOS and Android.
 </p>
 
