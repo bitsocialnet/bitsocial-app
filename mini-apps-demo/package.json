@@ -1,0 +1,35 @@
+{
+  "name": "bitsocial-mini-apps-demo",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "license": "GPL-3.0-or-later",
+  "packageManager": "yarn@4.18.1",
+  "scripts": {
+    "start": "PORTLESS_SYNC_HOSTS=0 portless bitsocial-mini-apps node build.mjs --serve",
+    "typecheck": "tsc --noEmit",
+    "build": "yarn typecheck && node build.mjs",
+    "test": "yarn build && node --test tests/*.test.mjs",
+    "format": "prettier --write src tests build.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/exo": "5.2.8",
+    "@fontsource-variable/manrope": "5.2.8",
+    "lucide-react": "1.52.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "axe-core": "4.14.1",
+    "d3-geo": "3.1.1",
+    "esbuild": "0.28.2",
+    "playwright": "1.65.2",
+    "portless": "0.19.0",
+    "prettier": "3.9.4",
+    "topojson-client": "3.1.0",
+    "typescript": "6.0.3",
+    "world-atlas": "2.0.2"
+  }
+}

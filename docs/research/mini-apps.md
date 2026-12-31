@@ -1,16 +1,84 @@
 # Bitsocial Mini Apps
 
-**Deferred proposal · 2026-12-27.** No implementation or launch date. The flagship can reach
-[public beta](../../PLAN.md#8-milestones) with ordinary links. Revisit this when a Seedit community
-wants to run a recurring activity and someone is ready to maintain it.
+**Planned experiment · 2026-12-31.** A reader can play a game, test a claim or change the
+rules of someone else's game without losing the conversation. Start with the flagship web
+experience. The [roadmap](../../PLAN.md#8-milestones) keeps ordinary links sufficient for beta.
 
+[Run the five examples](../../mini-apps-demo/README.md) ·
 [Cross-client tracker](https://github.com/bitsocialnet/bitsocial-app/issues/4) ·
 [BSIP discussion](https://github.com/bitsocialnet/BSIPs/issues/102) ·
 [Unnumbered draft](https://github.com/bitsocialnet/BSIPs/blob/868956c03abb8191b256ba703f2cd422c3b1064e/BSIPS/bsip-draft_mini-apps.md)
 
-**Recommended order.** Improve [feedback](#feedback-independently) when support needs it. For
-Mini Apps, [test one activity on Seedit](#work-in-order-when-resumed), then check portability in
-the flagship. Leave 5chan optional. If the experiment stops at any stage, old posts still work.
+## Three decisions
+
+| What we are testing | Example | Reason to proceed | Cheaper alternative |
+| --- | --- | --- | --- |
+| Opening a developer's Mini App | Play Atlas Daily and bring a result back to its thread. | Readers finish and return for another round with fewer lost conversations. | Open the author's website. |
+| Interactive media in a post | Replace a static inflation chart with a chart whose dates readers can change. | Readers can check the author's assumptions and cite their own comparison. | A chart image with sources and a link. |
+| Creating a new version | Change Cloud Hop's gravity, preview it and post a playable variant that credits its parent. | A reader becomes a creator and another reader actually plays the variant. | Share a template and let people post their own links. |
+
+A success in one row does not establish a case for the others. A useful chart may never get
+remixed. A game may get many first plays and produce little conversation. Keep the primary
+feed focused on text. The demo's Mini Apps gallery makes the fixtures easy to find. A permanent
+tab, directory or ranking boost would need separate evidence.
+
+## What the demo proves
+
+The [standalone web demo](../../mini-apps-demo/README.md) uses fictional profiles and local
+storage. It packages each example as a self-contained HTML page. The artwork is bundled with
+the demo. Scrolling starts no app sessions. Opening an example creates a fresh sandbox. Closing
+it discards the session. A result becomes an editable reply only on request.
+
+For a direct comparison, choose **Local demo → Compare with plain links**. The same five
+programs open in separate tabs. This isolates the cost of switching context and bringing a
+result back by hand. Both paths use local data, so the comparison says nothing about network
+latency, availability, consent to contact a third party or browser tracking.
+
+| Example | Try this | What to watch |
+| --- | --- | --- |
+| Orbit Lab | Compare a circular orbit with an escape path, then share the parameters. | Can someone reproduce the result from the reply? |
+| Cloud Hop | Play, remix the speed, gravity and sky, and open the new post. | Can another player tell which rules changed and get back to the original? |
+| Atlas Daily | Guess the country outlines and share a score without spoilers. | Do friends get the same questions on the same UTC day and edition? |
+| Buying Power | Change the amount and the years. Compare January 2016 with January 2026. | Can a reader distinguish a change in the U.S. price index from a personal cost estimate? |
+| Civic Compass | Inspect the scoring rules, answer the questions and cancel the suggested reply. | Does the participant know what remains private? |
+
+Posting, likes and bookmarks affect only the current browser. There is no node, signing,
+challenge, remote manifest, wallet, agent service or app store. The local message channel and
+fixture settings are demo details. They do not establish interoperability with the draft.
+Editable source allows experiments with externally generated HTML. Custom HTML gets no result
+channel. Use trusted code only. Passing a local browser test cannot establish safe execution
+of arbitrary third-party software.
+
+### What changed after building it
+
+The [draft's session exchange](https://github.com/bitsocialnet/BSIPs/blob/868956c03abb8191b256ba703f2cd422c3b1064e/BSIPS/bsip-draft_mini-apps.md#session-messages)
+allows one reply suggestion. That fits a completed puzzle. A chart has a new answer after
+every slider movement. Sending each one would violate the draft and could disclose inputs
+the reader never meant to share. For a draft-compatible trial, put a **Use this result**
+action inside the activity that sends one final suggestion, then let the host review it.
+
+The demo tries a different interaction. The activity tells the host when a result is available.
+**Share result** requests the latest text and opens the host's editor. Only **Post reply**
+saves it. **Remix** can request a few numeric settings from the chart or simulation. The
+political quiz never includes individual answers in either response. Test whether the extra
+convenience warrants changing the draft. Keep both experiments out of the protocol until then.
+
+We also found that a remix needs a readable description of its changes. A reply saying
+“12 out of 12” means less if the gravity and speed have changed. The demo shows the settings
+that differ from the parent and keeps replies on the version played. Custom HTML is labelled
+as such because the client cannot infer what a code edit does.
+
+### Local checks on 2026-12-31
+
+The [browser tests](../../mini-apps-demo/tests/demo.test.mjs) cover all five examples,
+the separate-tab comparison, host review, cancellation, reloading, import, export and remix
+credit in Chromium, Firefox and WebKit. A 100-post fixture produced no app frames or external
+preview requests during scrolling. Sharing static cover art avoids drawing a new full-size
+canvas for each copy. A keyboard replay completed Cloud Hop with all 12 gems at maximum
+speed and minimum gravity after we adjusted obstacle spacing to account for airtime.
+
+These are functional checks on desktop engines, including narrow windows. They provide no
+evidence of user demand, native WebView containment, store acceptance or long-term retention.
 
 ## What a reader would see
 
@@ -20,7 +88,7 @@ then chooses **Draft reply**. Seedit opens its own editor with "Solved in 4 move
 can change the text or discard it. Closing the puzzle returns to the same post and scroll position.
 Anyone using a client without Mini Apps can follow the link and join the same discussion.
 
-This is the experiment. Does keeping the activity next to its discussion lead to a conversation
+The community trial asks one question. Does keeping the activity next to its discussion lead to a conversation
 worth coming back to? If opening a website works just as well, keep ordinary links.
 
 | State | Example text in the client's own UI | Reader's choices |
@@ -49,8 +117,8 @@ apps the diagnostics needed by a bug reporter would create a privacy problem for
 
 | Client | First surface to try | What stays unchanged | When to proceed |
 | --- | --- | --- | --- |
-| Seedit | A moderator posts a weekly or daily puzzle in a community accepting web links. Try an explicit button on the modern link card and a user-opened expando in the classic UI. | The post title opens the thread. Comments, votes, spoiler controls and moderation remain native. | Start here once a community and an app author commit to a trial. |
-| Bitsocial flagship | A profile shares the same puzzle. Use a compact link card on web. A reply stays attached to the original conversation. | Text and replies take priority. No new tab, feed ranking signal, account requirement or launch dependency. | Only after Seedit shows value. Test on original posts first. Leave reposts as ordinary links until attribution and moderation are clear. |
+| Seedit | A moderator posts a weekly or daily puzzle in a community accepting web links. Try an explicit button on the modern link card and a user-opened expando in the classic UI. | The post title opens the thread. Comments, votes, spoiler controls and moderation remain native. | Run a portability trial when a community and an app author commit. |
+| Bitsocial flagship | A profile shares a game or an interactive chart. Try a compact link card on web. A reply stays attached to the original conversation. | Text and replies take priority. No new tab, feed ranking signal, account requirement or launch dependency. | Start now with the standalone demo, then test original posts on web. Leave reposts as ordinary links until attribution and moderation are clear. |
 | 5chan | Only at a board's request. Consider a puzzle in a thread on a board that accepts app URLs. Keep the catalog static. | No global Apps button, account prompt, automatic preview or change to attachment rules. | Defer unless a board demonstrates demand and its rules permit the link. Retain the plain-link experience indefinitely otherwise. |
 
 At the review date, [64 of 65 directory defaults](https://github.com/bitsocialnet/5chan/blob/a8bdf37c6c1457afc46b532ac0436f534b804fb6/src/data/5chan-directories/5chan-directories-defaults.json)
@@ -101,6 +169,15 @@ assumes Farcaster accounts. Bitsocial should recognize its own explicit links, w
 Farcaster discovery, compatibility bridge, shared identifiers or dependency on another network.
 Authors can reuse their web code. The reader sees the actual provider and the client they are using.
 
+The [compose action](https://miniapps.farcaster.xyz/docs/sdk/actions/compose-cast) is the
+most useful precedent for the first social action. Keep the result editable in the host.
+[Authentication](https://miniapps.farcaster.xyz/docs/guides/auth) involves an identity and
+a verifier. [Notifications](https://miniapps.farcaster.xyz/docs/guides/notifications)
+involve opt-in, server delivery and revocation. A single-player game needs neither. For a
+return visit, first try a new post from a followed profile. For a leaderboard, first try
+voluntary replies and label scores as self-reported. A competitive prize would require an
+independent way to validate scores.
+
 ## Berners and the next puzzle author
 
 On [Berners](https://berners.app/), the interactive HTML page is the post. Readers can play it,
@@ -120,6 +197,62 @@ This can be tested without building an editor or running HTML in the feed.
 [Berners’ terms](https://berners.app/terms) grant permission to remix within that service.
 A signed Bitsocial link alone grants no such permission and the page can change. Before adding
 a remix action, decide how authors opt in and how a new post identifies the exact version used.
+
+## What a remix must preserve
+
+A repost distributes the same work. A remix is a new post, with a new author responsible for
+its changes. The demo keeps the original intact and records the immediate parent's local ID.
+Follow the credit back to the parent or open that thread to find its children. The mock ID
+is meaningful only inside this copy of the demo.
+
+For a real example, suppose Alice shares an inflation chart and Bob changes the date range.
+There are three separate questions.
+
+1. **Who said what?** Bob signs his own post and links to his version. A
+   [BSIP-12 crosspost](https://github.com/bitsocialnet/BSIPs/blob/master/BSIPS/bsip-12.md)
+   can carry the original comment and Bob's own link. Test whether that is enough for credit.
+   Apply the crosspost's verification and moderation states and
+   [BSIP-14 profile rules](https://github.com/bitsocialnet/BSIPs/blob/master/BSIPS/bsip-14.md).
+   Never turn the embedded link into a launch instruction or infer the person behind an alias.
+   If a parent disappears, say so and keep Bob's authorship distinct.
+2. **Which bytes changed?** Alice's comment CID identifies her post. Her HTTPS site might
+   serve a different chart tomorrow. For a reproducible remix, pin the exact source, data and
+   entry point in a versioned package and identify that package separately. Record the version
+   Bob used. Keep the original openable without applying Bob's changes.
+3. **Was reuse allowed?** Require explicit terms from the author covering code, artwork and
+   data. Show the credit and permitted use before editing. A link, a signature or access to
+   the source says nothing about permission to republish. Leave ordinary links and discussion
+   available when rights are missing. Review each new version independently.
+
+### Availability experiment
+
+Compare a static HTTPS directory with an immutable IPFS directory for the same chart.
+Follow the [IPFS persistence guidance](https://docs.ipfs.tech/concepts/persistence/) and pin
+the directory on two independent nodes. Stop the author's server, then remove one test pin.
+From a client with a cold cache, measure time to first interaction and check which exact
+version loads. Also test no available provider and a gateway returning the wrong file. Fail
+closed on a mismatch. A CID identifies content but does not keep it online.
+
+Test direct retrieval and a [subdomain gateway](https://docs.ipfs.tech/concepts/ipfs-gateway/)
+separately. Record which party sees the request and whether the client verifies the content
+itself. Keep the document sandboxed in either case. A mutable
+[BSIP-21 website name](https://github.com/bitsocialnet/BSIPs/blob/master/BSIPS/bsip-21.md)
+could lead to the latest version. It cannot replace a reference to the version actually used.
+The current Mini Apps draft only recognizes specific HTTPS links. Native CID launch would
+require further discussion.
+
+### Creation with and without AI
+
+Give one creator the template controls. Give another the same task and the editable page.
+Allow them to use an external coding assistant with public sample code if they choose.
+Ask both to change one rule, explain what changed and let someone else try it. Record time,
+broken previews, unrequested changes, whether credit survives and whether a second person
+can improve it again. A template may be sufficient for most edits.
+
+Only consider a built-in generator if creators repeatedly get stuck. Keep providers replaceable,
+show exactly what leaves the device and never attach private drafts, keys or other posts by
+default. Treat generated code like any other third-party code. The author reviews and publishes.
+An agent index of reusable code and prompts would need separate consent and evidence of demand.
 
 ## What to standardize
 
@@ -147,30 +280,46 @@ and [5chan's iframe challenge](https://github.com/bitsocialnet/5chan/blob/a8bdf3
 Keep the challenge's trust list, address substitution and permissions separate. A publisher
 answering a community challenge grants no access to an app a reader opens.
 
-## Work in order when resumed
+## Private alpha trials
 
-The [tracker](https://github.com/bitsocialnet/bitsocial-app/issues/4) links the client issues.
-The roles describe ownership for planning, with no commitment from any maintainer.
-Start by rechecking the current BSIPs, client link handling,
-community rules and store guidelines. The sources above describe the initial research.
+The [original tracker](https://github.com/bitsocialnet/bitsocial-app/issues/4) lists the
+cross-client work under the earlier Seedit-first plan. This revision starts the flagship
+experiment independently. It leaves [feedback](#feedback-independently) on its own schedule.
 
-| Done | Work and owner | Exit evidence |
+**Reader trial.** On the private web preview, offer comparable challenges in two rounds.
+Half the volunteers start with the link, the others with the embedded version. Reverse the
+order for the next round and use fresh questions. Keep the author, instructions and difficulty
+comparable. For a second task compare a chart image and link with an interactive chart.
+Ask each reader to explain the result and get back to the original conversation.
+
+**Creator trial.** Ask a willing author to supply a reusable game. Observe whether a reader
+who has played it can make a variant, preview it, credit the parent and invite a second player.
+Ask that player to find the original. Repeat without step-by-step coaching. Record abandoned
+attempts as well as successful ones.
+
+**Portability trial.** When a Seedit community wants a recurring activity, test the same URL
+in both web clients, with no change to the app. Repeat with the feature disabled. Check both
+Seedit interfaces. Community moderators should be able to stop the trial without breaking old
+posts. Leave 5chan optional.
+
+| Decision | Evidence to record for each path | Stop or narrow the trial when |
 | --- | --- | --- |
-| [ ] | 1. Product and moderators. Find a willing Seedit community and puzzle author. Compare an ordinary website, a native puzzle and a Mini App on paper. | Readers can explain who runs it, what is public and how to go back. Record why a reusable format is worth the cost. |
-| [ ] | 2. BSIP author. Check for overlapping proposals and revise the draft based on [the discussion](https://github.com/bitsocialnet/BSIPs/issues/102). | A second client maintainer can describe the same launch and fallback. Record disagreements. Follow [BSIP-1](https://github.com/bitsocialnet/BSIPs/blob/master/BSIPS/bsip-1.md) for submission and numbering. |
-| [ ] | 3. Web host maintainer. Test isolation in a disposable harness with no real accounts. Compare an inert link and a self-contained activity. | Pass the release checks below in Chromium, Firefox and WebKit. If containment or accessibility fails, stop at links. |
-| [ ] | 4. App author and host maintainer. Build one static puzzle, a plain website fallback, sample files, a validator and minimal SDK helpers. | A second author can publish without our servers or SDK. Two independent readers agree on the draft's examples. |
-| [ ] | 5. Seedit. Enable the trial on web for a willing community in both interfaces. Provide an off switch and moderator instructions. | Compare with ordinary link posts for two recurring rounds. Record completion, voluntary discussion, confusion, complaints and support burden. Keep the feature off elsewhere. |
-| [ ] | 6. Flagship. Only if the trial succeeds, open the same URL on a profile in an independent web client. | No app changes needed. Both clients pass the examples, preserve the thread and work with the feature disabled. Check profile mirroring rules before adding reposts. |
-| [ ] | 7. Host maintainers. Decide separately on 5chan, desktop, Android and iOS. Publish a developer guide, user controls, support contacts and rollback steps for enabled targets. | Each enabled target meets its own release checks. Record exclusions. Keep unsupported targets on links. |
-| [ ] | 8. BSIP author. Reconcile deployed behavior with the proposal and document versions and remaining objections. | Seek Review and later Last Call only as [the process](https://github.com/bitsocialnet/BSIPs/blob/master/BSIPS/bsip-1.md#entering-last-call) permits. Withdraw or defer if adoption stalls. |
+| Launch | Invitations, starts, completions, returns to the same thread, voluntary replies and second-round participation. | Ordinary links work as well, or participants lose track of the destination or who runs the app. |
+| Interactive media | Correct comparisons, errors and whether replies explain the chosen inputs. | Readers obtain the same answers as easily from the image and link. |
+| Remixing | Distinct willing creators, independent second plays, parent lookup, mistaken attribution, moderation effort and reports. | Only the original author makes variants, rights are unclear or players confuse versions. |
 
-**Decision after the pilot.** Ask the moderator to choose between repeating with the app or the
-ordinary link. Observe consenting participants solving and sharing on each path. Count only
-aggregate observations and public replies, without cross-site tracking or linked identities.
-Proceed if readers understand the destination and visibility, finish with less friction and the
-moderator wants another round. Record the sample and uncertainty. Stop if the link works as well,
-the feature distracts from discussion, or any privacy or isolation check fails.
+Use an observer's tally and public replies with consent. Report raw counts and denominators
+per task, order and platform. Do not equate clicks with people, link identities across sites
+or count a user's pseudonyms as extra participants. A small pilot can expose confusion and
+justify another round. It cannot establish network-wide demand. Any privacy or containment
+failure stops that launch path regardless of engagement.
+
+Before external apps enter the trial, build a disposable harness with no real accounts and
+a static website fallback. Have a second author publish from the draft with no Bitsocial
+servers or SDK. Reconcile differences through the [discussion](https://github.com/bitsocialnet/BSIPs/issues/102)
+and follow [BSIP-1](https://github.com/bitsocialnet/BSIPs/blob/master/BSIPS/bsip-1.md) for
+numbering and review. Publish an author guide, support path and rollback steps for each
+enabled client before a public launch.
 
 ## Release checks
 
@@ -197,10 +346,7 @@ the feature distracts from discussion, or any privacy or isolation check fails.
 
 ## Questions to preserve for later
 
-- Can two independent authors live within a single file? Test a second activity before adding
-  networking, persistent storage, live scores or shared state. App-reported scores are claims.
-- Would authors use immutable IPFS packages? Explore pinned content and
-  [BSIP-21](https://github.com/bitsocialnet/BSIPs/blob/master/BSIPS/bsip-21.md) separately, including
-  gateway privacy, origin separation, updates, availability and what the client actually verifies.
+- Can two independent authors fit useful activities in a single file without a framework?
+  Which specific use case first requires networking, persistent storage or shared state?
 - Is there demand for board-selected tools, identity, notifications, tips or wallets? Each needs
   its own use case, permission design and review. None is implied by opening a post.

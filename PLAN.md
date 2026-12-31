@@ -48,6 +48,7 @@ Rules that shape every later choice:
 | Profiles | BSIP-14 author communities hosted on Forge RPC, with sign-up, ship on Seedit first, then here. The BSIP-14 helpers go into `bitsocial-react-hooks`, shared by Seedit web, Seedit native and this app. Decided 2026-12-06. |
 | For You | A deterministic For You feed from a feed provider ships before public beta (M7), not after. The provider and its interface are proven on Seedit first, as `best` on `/s/all` (`bitsocial-algorithms/integrations/seedit.md`), so this app is its second client. Off and chronological Following stay available. Decided 2026-12-09. |
 | Sign-in | A Bitsocial account (BSIP-26) with email and password, through Forge RPC, is the default, as in every Bitsocial client except 5chan: one account opens in all of them. **Continue without email** asks for a display name only and keeps the account on the device. The flow comes from [`@bitsocial/account-client`](https://github.com/bitsocialnet/account-client), like Seedit's. Decided 2026-12-29. |
+| Mini Apps | Planned experiment in the flagship, starting with a [standalone web demo](mini-apps-demo/README.md). Test opening an activity, sharing a result and remixing separately. Public beta can ship with ordinary links. Decided 2026-12-31. |
 | Translations | Fully translated from the first release in Seedit's 35 languages, with i18next and react-i18next and Seedit's `update-translations.js` workflow. Decided 2026-11-26. |
 
 ### Recommended (waiting on Tom)
@@ -211,10 +212,7 @@ the self-hosting path and comes after public beta.
 | Block, mute, bookmarks | Local only; never published | To build. |
 | DMs | `bitsocial-chat` | Out of scope for the first release. |
 | Tips | `tipping/v1` | Out of scope until the bitbones experiment has run. |
-
-**Deferred experiment.** [Bitsocial Mini Apps](docs/research/mini-apps.md) would let a reader open
-a small interactive post and return to the conversation. Try it on Seedit web first. This proposal
-adds no requirement to M0–M7.
+| Mini Apps (experiment) | A profile post with a signed BSIP-2 link opens a self-contained activity on request. The reader can take a suggestion into the usual reply editor. | [Five local examples](mini-apps-demo/README.md). The [draft](https://github.com/bitsocialnet/BSIPs/issues/102) covers launch and a reply suggestion. Remix rights and version references are [research questions](docs/research/mini-apps.md#what-a-remix-must-preserve). |
 
 Rules the client must implement from BSIP-14 and BSIP-12, because getting them wrong forges
 authorship: attribute an entry to the owner only when the entry's signer equals the profile's
@@ -266,6 +264,11 @@ build. The rest degrade a feature without blocking.
 
 Dates are estimates for one developer working with agents, and they assume Forge RPC ships first.
 
+**Mini Apps run alongside these milestones.** The [experiment](docs/research/mini-apps.md)
+can start on a profile without waiting for a Seedit community. The optional steps below use
+the existing feed, thread and composer. None changes a milestone's exit criteria. Keep ordinary
+links available at every step and leave execution off on platforms that have not passed review.
+
 ### M0. Decisions and runtime spike (target: mid December 2026)
 
 - Settle the "Recommended" rows in section 2.
@@ -291,6 +294,9 @@ option 1 or 2. Otherwise a written reason and the choice of option 3.
 - Design system: tokens, type scale, light and dark, the primitives the screens need.
 - App shell and routes on web and native; URL scheme with reserved top-level paths.
 - `src/protocol/` view models with a mock source, so screens can be built before services exist.
+- Mini Apps experiment. Use the [standalone demo](mini-apps-demo/README.md) to compare a link
+  and an interactive post. Reserve an optional launch action on the link card and a way to
+  restore focus and scroll. Keep the demo separate from the Expo runtime.
 
 Exit: every screen in the first release exists as a navigable shell on web, iOS and Android.
 
@@ -300,6 +306,9 @@ Exit: every screen in the first release exists as a navigable shell on web, iOS 
 - Thread screen. Following feed from a local follow list. Community screen.
 - Demo profiles seeded on our own node. Following-feed cost measured at 50, 200 and 500 profiles.
 - Private web preview.
+- Mini Apps experiment. Behind a web-only switch, try reviewed examples on original profile
+  posts. No provider request, frame or app execution on scroll. Show the real domain before a
+  connection. Test close, unavailable content, blocking and ordinary-link fallback.
 
 Exit: a signed-out visitor can read real profiles, threads and communities on all three platforms.
 
@@ -310,6 +319,9 @@ Exit: a signed-out visitor can read real profiles, threads and communities on al
 - Compose, reply, repost, quote, like, edit, delete, image upload.
 - Challenge UI, pending and failed states, retry.
 - Settings: node, services, account export and import.
+- Mini Apps experiment. Try a marked link from the composer and a user-reviewed result reply.
+  Keep the posting identity, destination and challenges in the client. Separately test creating
+  a variant from a willing author's template. Keep pasted code in the local demo.
 
 Exit: two people on different devices can hold a conversation end to end.
 
@@ -335,17 +347,26 @@ If the provider is not serving Seedit by M4, the For You tab moves to M6. It doe
 
 - Web preview, Android APK, TestFlight. Performance budget, accessibility pass, translations,
   share-link previews, opt-in crash reports.
+- Mini Apps experiment. Run the [reader and creator trials](docs/research/mini-apps.md#private-alpha-trials)
+  with consenting participants. Try the same link on Seedit web when a community opts in.
+  Record usefulness, repeat use, attribution mistakes and the cost of moderation.
 
 ### M7. Public beta
 
 - Domain swap (section 9), store submissions, repository visibility decision, desktop build.
 - Requires the For You tab from M4: public beta does not open with an empty home feed for new
   users.
+- Mini Apps decision. Enable only the combinations of app, capability and platform that show
+  value and pass the [release checks](docs/research/mini-apps.md#release-checks). Defer the
+  remainder without delaying beta. A web launch does not authorize native execution.
 
 ### Later
 
 Personalized For You (client-held action sequence, on-device ranking over provider candidates), a
 second feed provider and a provider directory, public follows after the BSIP, push notifications, DMs, tipping.
+
+For Mini Apps, evaluate content-addressed versions, opt-in remix tools and AI-assisted creation
+against observed author demand. Consider accounts, shared state and notifications separately.
 
 ## 9. Domain move
 
@@ -397,6 +418,7 @@ Until then: Portless locally, then a private preview host.
 | Following hundreds of profiles is slow or heavy | Measure in M2; a feed provider can return a skeleton so the client fetches only what it shows. |
 | A profile with an offline node and no seeders is unreachable | Forge RPC hosting by default; followers' nodes and seeders cache current state. |
 | An empty network at launch | Communities from 5chan and Seedit are readable on day one; seed profiles before alpha; For You gives a new user a non-empty home feed before they follow anyone. |
+| An interactive post tracks readers, impersonates the client or monopolizes the feed | No automatic execution or provider preview. Keep host controls outside the app. Require isolation, a working stop control and per-platform review. Fall back to the link. |
 | Forge's services become de facto mandatory | Rule 1 in section 1 is tested: a CI job runs the app with every service set to "none", accounts included. |
 | Scope creep toward social-app's feature list | Section 5 is the scope. Anything not in it needs a line added there first. |
 
