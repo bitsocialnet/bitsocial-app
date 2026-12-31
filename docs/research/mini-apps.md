@@ -93,11 +93,33 @@ hosted database or privileged moderator API is necessary.
 
 Farcaster's [Bug Button announcement](https://farcaster.xyz/farcaster/0xb61cea29) and
 [manifest](https://ns-feedback.vercel.app/.well-known/farcaster.json) illustrate a tool launched from
-client UI. Its [Mini App specification](https://miniapps.farcaster.xyz/docs/specification) also covers
-feed cards. These are separate entry points. Its [SDK context](https://miniapps.farcaster.xyz/docs/sdk/context)
+client UI. Farcaster renamed [Frames v2](https://github.com/farcasterxyz/protocol/discussions/205)
+to Mini Apps. Its [feed cards](https://miniapps.farcaster.xyz/docs/specification) offer another
+entry point. A reader taps a button to open a web app inside the client. Its
+[SDK context](https://miniapps.farcaster.xyz/docs/sdk/context)
 assumes Farcaster accounts. Bitsocial should recognize its own explicit links, with no automatic
 Farcaster discovery, compatibility bridge, shared identifiers or dependency on another network.
 Authors can reuse their web code. The reader sees the actual provider and the client they are using.
+
+## Berners and the next puzzle author
+
+On [Berners](https://berners.app/), the interactive HTML page is the post. Readers can play it,
+change it and publish their own version. [This remix](https://berners.app/b/jE1gCpn) credits and
+links to [the original](https://berners.app/b/jC9uFHx). The [launch announcement](https://x.com/0xLamps/status/2130868688299651565)
+calls each page a Bern. The [pitch](https://x.com/kramnotmark/status/2137306560657514609) bets
+that AI will help people create these pages and that agents will reuse code and prompts from
+earlier posts. Visible versions show how attribution works. Demand for agent reuse is still an
+open question.
+
+[Pulse Check](https://berners.app/b/3c7tYmd) asks players to share scores in the comments, much
+like the proposed Seedit trial. Berners adds a second question. Would a player make tomorrow's
+puzzle? A willing author could share a reusable template alongside the ordinary link. See whether
+another community member publishes a variation, credits the original and gets others to play.
+This can be tested without building an editor or running HTML in the feed.
+
+[Berners’ terms](https://berners.app/terms) grant permission to remix within that service.
+A signed Bitsocial link alone grants no such permission and the page can change. Before adding
+a remix action, decide how authors opt in and how a new post identifies the exact version used.
 
 ## What to standardize
 
